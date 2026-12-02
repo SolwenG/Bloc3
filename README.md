@@ -49,7 +49,7 @@ npm run dev
 ```
 
 2. Accéder à l'Application
-Ouvrez votre navigateur et allez sur la page http://localhost:5174 et http://localhost:3000 pour l'api.
+Ouvrez votre navigateur et allez sur la page http://localhost:5173 et http://localhost:3000 pour l'api.
 
 Attention les appels API ne sont pas diriger vers le 3000, il faut donc les modifiers
 

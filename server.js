@@ -20,7 +20,7 @@ function authenticateToken(req, res, next) {
     })
 }
 const corsOptions = {
-    origin: ['https://exam.andragogy.fr', 'http://localhost:5173', 'http://localhost:5174'],
+    origin: ['https://exam.andragogy.fr', 'http://localhost:5173'],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
     optionsSuccessStatus: 204
