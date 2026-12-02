@@ -231,10 +231,13 @@ button {
     border-radius: 5px;
     cursor: pointer;
     width: 100%;
+    font-family: inherit;
+    font-size: 1em;
+    transition: background-color 0.2s;
 }
 
 button:hover {
-    background-color: #0056b3;
+    background-color: #3395FF;
 }
 
 p {
@@ -247,4 +250,44 @@ p {
     height: auto;
     display: block;
     margin: 0 auto; 
+}
+/* Emprunts */
+.success-message {
+    color: #198754;
+}
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+}
+.badge-en_cours, .badge-emprunte {
+    background-color: #007BFF;
+}
+.badge-en_retard {
+    background-color: #DC3545;
+}
+.badge-rendu {
+    background-color: #6C757D;
+}
+.badge-disponible {
+    background-color: #198754;
+}
+.row-retard {
+    background-color: #FDECEA;
+}
+.alerte-retard {
+    background-color: #FDECEA;
+    border-left: 5px solid #DC3545;
+    color: #842029;
+    padding: 10px 20px;
+}
+.alerte-retard ul {
+    margin: 5px 0;
+}
+.emprunt input[type="date"] {
+    margin-top: 5px;
 }
