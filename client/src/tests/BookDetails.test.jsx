@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import BookDetails from '../components/BookDetails'
 import { addDays } from '../utils/dates'
-import { mockFetch, ROUTER_FUTURE } from './setup'
+import { mockFetch } from './setup'
 
 const livre = statut => [{ id: 4, titre: 'PHP et MySql pour les Nuls', auteur: 'Janet VALADE', statut, photo_url: 'https://example.com/a.jpg' }]
 const CONNECTE = { 'GET /api/users/user-role': { body: { role: 'utilisateur' } } }
@@ -11,7 +11,7 @@ const ADMIN = { 'GET /api/users/user-role': { body: { role: 'admin' } } }
 const ANONYME = { 'GET /api/users/user-role': { status: 401, body: 'Unauthorized' } }
 
 const renderBookDetails = () => render(
-    <MemoryRouter initialEntries={["/book/4"]} future={ROUTER_FUTURE}>
+    <MemoryRouter initialEntries={["/book/4"]}>
         <Routes>
             <Route path="/book/:bookId" element={<BookDetails />} />
             <Route path="/books" element={<p>Liste des livres</p>} />

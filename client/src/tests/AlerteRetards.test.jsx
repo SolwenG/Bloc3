@@ -3,11 +3,11 @@ import { render, screen, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import AlerteRetards from '../components/AlerteRetards'
 import { notifyEmpruntsMaj } from '../utils/dates'
-import { mockFetch, ROUTER_FUTURE } from './setup'
+import { mockFetch } from './setup'
 
 const RETARD = { id_emprunt: 1, titre: 'Developpement Web mobile', date_retour_prevue: '2026-11-22', jours_retard: 10 }
 
-const renderAlerte = () => render(<MemoryRouter future={ROUTER_FUTURE}><AlerteRetards /></MemoryRouter>)
+const renderAlerte = () => render(<MemoryRouter><AlerteRetards /></MemoryRouter>)
 
 describe('AlerteRetards : message de retard', () => {
     test('rien n\'est affiché sans emprunt en retard', async () => {

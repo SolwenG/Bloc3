@@ -2,7 +2,7 @@ import { describe, test, expect, vi } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import MesEmprunts from '../components/MesEmprunts'
-import { mockFetch, ROUTER_FUTURE } from './setup'
+import { mockFetch } from './setup'
 
 const emprunt = (id, statut, extra = {}) => ({
     id_emprunt: id, id_livre: id, titre: `Livre ${id}`, auteur: 'Auteur', photo_url: 'https://example.com/a.jpg',
@@ -16,7 +16,7 @@ const EMPRUNTS = [
     emprunt(3, 'rendu', { date_retour_effective: '2026-11-15' })
 ]
 
-const renderMesEmprunts = () => render(<MemoryRouter future={ROUTER_FUTURE}><MesEmprunts /></MemoryRouter>)
+const renderMesEmprunts = () => render(<MemoryRouter><MesEmprunts /></MemoryRouter>)
 const ligne = titre => screen.getByRole('link', { name: titre }).closest('tr')
 
 describe('MesEmprunts : historique et retour', () => {
