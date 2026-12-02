@@ -41,6 +41,9 @@ h1 {
 a {
     color: #007BFF;
 }
+a:hover {
+    color: #3395FF;
+}
 
 table {
     width: 100%;
@@ -290,4 +293,12 @@ p {
 }
 .emprunt input[type="date"] {
     margin-top: 5px;
+}
+
+/* Action destructrice (suppression) */
+button.btn-danger {
+    background-color: #DC3545;
+}
+button.btn-danger:hover {
+    background-color: #E4606D;
 }
