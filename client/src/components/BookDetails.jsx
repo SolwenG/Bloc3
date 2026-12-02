@@ -12,6 +12,7 @@ const BookDetails = () => {
     const [userRole, setUserRole] = useState('')
     const [dateRetour, setDateRetour] = useState(addDays(14))
     const [empruntMessage, setEmpruntMessage] = useState(null)
+    const [deleteError, setDeleteError] = useState('')
 
     const loadBook = useCallback(() => {
         fetch(`${base}api/books/${bookId}`, {
@@ -67,8 +68,25 @@ const BookDetails = () => {
         navigate(`/edit_book/${bookId}`);
     };
 
-    const handleDelete = () => {
-        console.log('Supprimer le livre:', bookId);
+    const handleDelete = async () => {
+        // Confirmation obligatoire pour éviter les suppressions accidentelles
+        if (!window.confirm(`Supprimer définitivement « ${book.titre} » ? Cette action est irréversible.`)) return
+        setDeleteError('')
+
+        try {
+            const response = await fetch(`${base}api/books/${bookId}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            })
+
+            if (response.ok) {
+                navigate('/books')
+            } else {
+                setDeleteError(await response.text() || 'Une erreur est survenue')
+            }
+        } catch (error) {
+            setDeleteError(error.message)
+        }
     };
 
     if (!book) {
@@ -114,11 +132,12 @@ const BookDetails = () => {
                 )}
             </div>
             <div className="back-button">
+                {deleteError && <p className="error-message">{deleteError}</p>}
                 <button onClick={handleBack}>Retour à la liste des livres</button>
                 {userRole === 'admin' && (
                     <>
                         <button onClick={handleEdit}>Modifier le livre</button>
-                        <button onClick={handleDelete}>Supprimer le livre</button>
+                        <button className="btn-danger" onClick={handleDelete}>Supprimer le livre</button>
                     </>
                 )}
             </div>

@@ -1,4 +1,4 @@
-import { describe, test, expect } from 'vitest'
+import { describe, test, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import BookDetails from '../components/BookDetails'
@@ -7,12 +7,14 @@ import { mockFetch, ROUTER_FUTURE } from './setup'
 
 const livre = statut => [{ id: 4, titre: 'PHP et MySql pour les Nuls', auteur: 'Janet VALADE', statut, photo_url: 'https://example.com/a.jpg' }]
 const CONNECTE = { 'GET /api/users/user-role': { body: { role: 'utilisateur' } } }
+const ADMIN = { 'GET /api/users/user-role': { body: { role: 'admin' } } }
 const ANONYME = { 'GET /api/users/user-role': { status: 401, body: 'Unauthorized' } }
 
 const renderBookDetails = () => render(
     <MemoryRouter initialEntries={["/book/4"]} future={ROUTER_FUTURE}>
         <Routes>
             <Route path="/book/:bookId" element={<BookDetails />} />
+            <Route path="/books" element={<p>Liste des livres</p>} />
         </Routes>
     </MemoryRouter>
 )
@@ -78,5 +80,56 @@ describe('BookDetails : emprunt d\'un livre', () => {
 
         fireEvent.click(await screen.findByRole('button', { name: 'Emprunter ce livre' }))
         expect(await screen.findByText("Ce livre n'est pas disponible")).toHaveClass('error-message')
+    })
+})
+
+describe("BookDetails : suppression d'un livre", () => {
+    test("le bouton de suppression est réservé à l'admin", async () => {
+        mockFetch({ 'GET /api/books/4': { body: livre('disponible') }, ...CONNECTE })
+        renderBookDetails()
+
+        await screen.findByRole('button', { name: 'Emprunter ce livre' })
+        expect(screen.queryByRole('button', { name: 'Supprimer le livre' })).not.toBeInTheDocument()
+    })
+
+    test("la suppression demande confirmation, appelle l'API puis revient à la liste", async () => {
+        const fetchMock = mockFetch({
+            'GET /api/books/4': { body: livre('disponible') },
+            'DELETE /api/books/4': { body: 'Livre supprimé' },
+            ...ADMIN
+        })
+        const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
+        renderBookDetails()
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Supprimer le livre' }))
+
+        expect(confirm).toHaveBeenCalledWith(expect.stringContaining('« PHP et MySql pour les Nuls »'))
+        expect(await screen.findByText('Liste des livres')).toBeInTheDocument()
+        expect(fetchMock.mock.calls.some(([, options]) => options?.method === 'DELETE')).toBe(true)
+    })
+
+    test("aucune suppression si l'admin annule", async () => {
+        const fetchMock = mockFetch({ 'GET /api/books/4': { body: livre('disponible') }, ...ADMIN })
+        vi.spyOn(window, 'confirm').mockReturnValue(false)
+        renderBookDetails()
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Supprimer le livre' }))
+
+        expect(fetchMock.mock.calls.some(([, options]) => options?.method === 'DELETE')).toBe(false)
+        expect(screen.getByText('PHP et MySql pour les Nuls')).toBeInTheDocument()
+    })
+
+    test("le refus de l'API est affiché (livre lié à des emprunts)", async () => {
+        mockFetch({
+            'GET /api/books/4': { body: livre('disponible') },
+            'DELETE /api/books/4': { status: 409, body: 'Livre lié à des emprunts, suppression impossible' },
+            ...ADMIN
+        })
+        vi.spyOn(window, 'confirm').mockReturnValue(true)
+        renderBookDetails()
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Supprimer le livre' }))
+
+        expect(await screen.findByText('Livre lié à des emprunts, suppression impossible')).toHaveClass('error-message')
     })
 })
