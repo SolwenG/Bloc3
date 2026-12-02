@@ -3,6 +3,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true })
 
 const express = require('express')
 const server = require('./server')
+const { demarrerRappels } = require('./services/rappels')
 
 const app = express()
 const baseUrl = process.env.BASE_URL || ''
@@ -20,4 +21,5 @@ app.use((err, req, res, next) => {
 
 app.listen(process.env.PORT || 3000, () => {
     console.info('server démarré')
+    demarrerRappels()
 })
