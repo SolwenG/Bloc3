@@ -26,7 +26,7 @@ npm test
 
 ## 2. Tests automatisés du front
 
-**Outils :** Vitest (compatible avec Vite, déjà utilisé pour le build), React Testing Library, jsdom (navigateur simulé).
+**Outils :** Vitest 5 (compatible avec Vite 8, déjà utilisé pour le build), React Testing Library, jsdom (navigateur simulé).
 
 **Type :** tests de composants. Chaque composant est affiché dans un navigateur simulé, et l'API est remplacée par une fausse API (`mockFetch` dans `client/src/tests/setup.js`) qui renvoie des réponses choisies. Ces tests ne dépendent donc ni du serveur ni de la base. On vérifie ce que voit l'utilisateur (textes, boutons, liens) et les appels envoyés à l'API.
 
@@ -36,11 +36,11 @@ cd client
 npm test
 ```
 
-**Résultat : 16 tests, 16 réussis.**
+**Résultat : 20 tests, 20 réussis.**
 
 | Composant | Ce qui est vérifié |
 |---|---|
-| Fiche livre, `BookDetails` (5) | Visiteur non connecté : lien « Connectez-vous », pas de formulaire · utilisateur connecté : formulaire avec une date limitée de aujourd'hui à J+30, J+14 par défaut · livre emprunté : message, pas de bouton · emprunt : envoi du livre et de la date choisie, confirmation, statut mis à jour · message d'erreur de l'API affiché |
+| Fiche livre, `BookDetails` (9) | Visiteur non connecté : lien « Connectez-vous », pas de formulaire · utilisateur connecté : formulaire avec une date limitée de aujourd'hui à J+30, J+14 par défaut · livre emprunté : message, pas de bouton · emprunt : envoi du livre et de la date choisie, confirmation, statut mis à jour · message d'erreur de l'API affiché · suppression : bouton réservé à l'admin, confirmation obligatoire puis retour à la liste, rien n'est supprimé si l'admin annule, refus de l'API affiché (livre lié à des emprunts) |
 | Mes emprunts, `MesEmprunts` (5) | Statuts « En retard (10 j) », « En cours », « Rendu » et dates au format français · ligne en retard surlignée · bouton de retour uniquement pour les livres non rendus · confirmation puis appel `PUT /api/emprunts/:id/retour` · aucun appel si l'utilisateur annule · visiteur non connecté invité à se connecter |
 | Message de retard, `AlerteRetards` (4) | Rien d'affiché sans retard, ou si l'utilisateur n'est pas connecté · retards listés avec la date et les jours de retard, lien vers « Mes emprunts » · le message disparaît après le retour du livre |
 | Dates, `utils/dates` (2) | Calcul en heure locale, y compris à 23 h 30 et lors d'un changement de mois ou d'année · format français |
@@ -80,3 +80,4 @@ docker exec library_mysql mysql -uroot -proot library -e "UPDATE emprunts SET da
 | Risque de double emprunt du même livre | Deux requêtes simultanées pouvaient voir le livre disponible | Transaction avec verrouillage de la ligne (`SELECT … FOR UPDATE`), validée par le test de concurrence |
 | Boutons invisibles (blancs sur fond blanc) | La feuille de style du modèle Vite écrasait la charte | Règles retirées de `index.css` |
 | `npm run lint` en échec (39 problèmes) | Imports `React` inutiles depuis le JSX transform, apostrophes non échappées, dépendances de hooks, `process` inconnu dans `vite.config.js`, et un vrai bug dans `App.jsx` : la condition `base === "/" \|\| "http://localhost:3000/"` était toujours vraie | Code corrigé, condition du `basename` réécrite, règle `prop-types` désactivée (non utilisée dans le projet) |
+| Vite 5.4.21 signalé vulnérable par l'IDE (CVE critiques, dont une exécution de code à distance) | La branche 5 de Vite n'a plus de correctif | Passage à Vite 8, `@vitejs/plugin-react` 6 et Vitest 5. Build, tests et lint vérifiés après la mise à jour |
