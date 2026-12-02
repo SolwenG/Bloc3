@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import EmpruntsTable from './EmpruntsTable'
 import { notifyEmpruntsMaj } from '../utils/dates'

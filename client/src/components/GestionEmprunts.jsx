@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import EmpruntsTable from './EmpruntsTable'
 import { notifyEmpruntsMaj } from '../utils/dates'
 const base = import.meta.env.VITE_BASE_URL || '/'

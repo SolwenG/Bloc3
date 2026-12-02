@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
 import Template from './components/Template.jsx'
 import AddBook from './components/AddABook'
@@ -17,7 +17,7 @@ const base = import.meta.env.VITE_BASE_URL || '/'
 function App() {
     const [userT, setUserT] = useState(null)
     return (
-        <Router basename={base === "/" || "http://localhost:3000/" ? "/" :`/${base}`}>
+        <Router basename={base === "/" || base.startsWith("http") ? "/" :`/${base}`}>
             <Routes>
                 <Route path="/" element={<Template userT={userT}><BookList /></Template>} />
                 <Route path="/register" element={<Template userT={userT} page="Inscription"><Register /></Template>} />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { addDays, formatDate, notifyEmpruntsMaj } from '../utils/dates'
 const base = import.meta.env.VITE_BASE_URL || '/'
@@ -13,14 +13,14 @@ const BookDetails = () => {
     const [dateRetour, setDateRetour] = useState(addDays(14))
     const [empruntMessage, setEmpruntMessage] = useState(null)
 
-    const loadBook = () => {
+    const loadBook = useCallback(() => {
         fetch(`${base}api/books/${bookId}`, {
             credentials: 'include'
         })
             .then(response => response.json())
             .then(data => setBook(data[0]))
             .catch(error => console.error('Erreur:', error));
-    }
+    }, [bookId])
 
     useEffect(() => {
         loadBook()
@@ -30,8 +30,8 @@ const BookDetails = () => {
         })
             .then(response => response.ok ? response.json() : Promise.reject())
             .then(data => setUserRole(data.role))
-            .catch(error => setUserRole('Guest'));
-    }, [bookId]);
+            .catch(() => setUserRole('Guest'));
+    }, [loadBook]);
 
     const handleEmprunt = async (e) => {
         e.preventDefault()
@@ -83,7 +83,7 @@ const BookDetails = () => {
                 <p>Auteur : {book.auteur}</p>
                 <p>Année de publication : {book.date_publication}</p>
                 <p>ISBN : {book.isbn}</p>
-                <p>URL de l'image : {book.photo_url}</p>
+                <p>URL de l&apos;image : {book.photo_url}</p>
                 <p>Statut : <span className={`badge badge-${book.statut === 'disponible' ? 'disponible' : 'emprunte'}`}>{book.statut}</span></p>
             </div>
             <div className="emprunt">
