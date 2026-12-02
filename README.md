@@ -64,7 +64,9 @@ Ouvrez votre navigateur et allez sur la page http://localhost:5173 et http://loc
 
 Attention les appels API ne sont pas diriger vers le 3000, il faut donc les modifiers
 
-3. Connexion
+3. Tests automatisés : API (base Docker démarrée) `npm test`, front `cd client && npm test`. Détail dans [docs/Tests.md](docs/Tests.md)
+
+4. Connexion
 Connectez vous à l'aide d'un des comptes via la page Connexion
 **Rôle Admin :**
 ```

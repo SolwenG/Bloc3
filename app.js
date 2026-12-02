@@ -19,7 +19,12 @@ app.use((err, req, res, next) => {
     res.status(status).send(status === 404 ? 'Ressource introuvable' : status >= 500 ? 'Erreur serveur' : err.message)
 })
 
-app.listen(process.env.PORT || 3000, () => {
-    console.info('server démarré')
-    demarrerRappels()
-})
+// Lancé directement (node app.js) : on démarre le serveur. Importé par les tests : on exporte seulement l'app
+if (require.main === module) {
+    app.listen(process.env.PORT || 3000, () => {
+        console.info('server démarré')
+        demarrerRappels()
+    })
+}
+
+module.exports = app

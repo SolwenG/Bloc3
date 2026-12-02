@@ -9,6 +9,10 @@ export default ({ mode }) => {
     plugins: [react()],
     build: {
       outDir: './../webpub'
+    },
+    test: {
+      environment: 'jsdom',
+      setupFiles: './src/tests/setup.js'
     }
   })
 }
