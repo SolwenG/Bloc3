@@ -21,7 +21,15 @@ const EditBook = () => {
             credentials: 'include'
         })
             .then(response => response.json())
-            .then(data => setBook(data))
+            .then(([data]) => setBook({
+                cover: data.photo_url,
+                title: data.titre,
+                author: data.auteur,
+                description: data.description,
+                date_publication: data.date_publication?.slice(0, 10),
+                isbn: data.isbn,
+                status: data.statut
+            }))
             .catch(error => console.error('Erreur:', error));
     }, [bookId]);
 
@@ -39,12 +47,16 @@ const EditBook = () => {
         setSuccess(false);
 
         try {
-            const response = await fetch(`/api/books/${bookId}`, {
+            const response = await fetch(`${base}api/books/${bookId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(book),
+                body: JSON.stringify({
+                    ...book,
+                    published_date: book.date_publication,
+                    photo_url: book.cover
+                }),
                 credentials: 'include'
             });
 
@@ -52,8 +64,7 @@ const EditBook = () => {
                 setSuccess(true);
                 setTimeout(() => navigate('/books'), 2000); // Redirect after 2 seconds
             } else {
-                const errorData = await response.json();
-                setErrors(errorData.errors || ['Une erreur est survenue']);
+                setErrors([await response.text() || 'Une erreur est survenue']);
             }
         } catch (error) {
             setErrors([error.message]);

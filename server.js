@@ -20,7 +20,7 @@ function authenticateToken(req, res, next) {
     })
 }
 const corsOptions = {
-    origin: 'https://exam.andragogy.fr',
+    origin: ['https://exam.andragogy.fr', 'http://localhost:5173', 'http://localhost:5174'],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
     optionsSuccessStatus: 204
@@ -34,7 +34,7 @@ router.use('/api/books', booksrouter);
 router.use('/api/users', usersRouter);
 
 router.post('/api/logout', (req, res) => {
-    req.session.destroy();
+    res.clearCookie('token');
     res.json({ message: 'Déconnexion réussie' });
 });
 

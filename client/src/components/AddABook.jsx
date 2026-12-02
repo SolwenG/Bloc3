@@ -44,8 +44,7 @@ const AddBook = () => {
                 setDatePublication('')
                 setIsbn('')
             } else {
-                const errorData = await response.json()
-                setErrors(errorData.errors || ['Une erreur est survenue'])
+                setErrors([await response.text() || 'Une erreur est survenue'])
             }
         } catch (error) {
             setErrors([error.message])

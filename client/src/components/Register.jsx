@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const Register = () => {
     const [name, setName] = useState('')
@@ -29,12 +29,10 @@ const base = import.meta.env.VITE_BASE_URL || '/'
                 credentials: 'include'
             })
 
-            const data = await response.json()
-
             if (response.status === 200 ) {
                 navigate('/login')
             } else {
-                setError(data.message || 'Une erreur est survenue. Veuillez réessayer.')
+                setError(await response.text() || 'Une erreur est survenue. Veuillez réessayer.')
             }
         } catch (err) {
             setError('Une erreur est survenue. Veuillez réessayer.')
@@ -79,7 +77,7 @@ const base = import.meta.env.VITE_BASE_URL || '/'
                 <button type="submit">S'inscrire</button>
             </form>
             {error && <p>{error}</p>}
-            <p>Vous avez déjà un compte ? <a href={`${base}/login`}>Connectez-vous ici</a>.</p>
+            <p>Vous avez déjà un compte ? <Link to="/login">Connectez-vous ici</Link>.</p>
         </div>
     )
 }
