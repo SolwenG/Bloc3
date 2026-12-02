@@ -7,6 +7,8 @@ const db = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'library',
     dateStrings: true,
+    // MySQL 8 (caching_sha2_password) sans TLS : nécessaire en local avec le conteneur Docker
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
     connectionLimit: 10
 })
 
