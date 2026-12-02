@@ -27,8 +27,7 @@ const EditBook = () => {
                 author: data.auteur,
                 description: data.description,
                 date_publication: data.date_publication?.slice(0, 10),
-                isbn: data.isbn,
-                status: data.statut
+                isbn: data.isbn
             }))
             .catch(error => console.error('Erreur:', error));
     }, [bookId]);

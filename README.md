@@ -21,7 +21,18 @@ npm i
 cd  ..
 ```
 
-2. Importer le script SQL dans votre base de donnée
+3. Configurer les variables d'environnement : copier `.env.example` en `.env` puis renseigner `JWT_SECRET` (chaîne aléatoire longue) et `DB_PASSWORD`
+```shell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+4. Base de donnée avec Docker (recommandé) : `config/library.sql` est importé automatiquement au premier démarrage
+```shell
+docker compose up -d
+```
+Pour réinitialiser la base : `docker compose down -v` puis `docker compose up -d`
+
+Sinon, importer le script SQL dans votre base de donnée
 ```shell
     mysql -u [username] -p [database_name] < ./config/library.sql
 ```
